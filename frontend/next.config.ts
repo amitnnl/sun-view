@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
+const isNetlify = process.env.NETLIFY === "true";
+
 const nextConfig: NextConfig = {
-  output: "standalone",
+  ...(isNetlify ? {} : { output: "standalone" }),
   reactStrictMode: true,
   poweredByHeader: false,
   experimental: {
