@@ -1,0 +1,28 @@
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+
+# Python / Backend
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.db
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/playwright-report/
+frontend/test-results/
+frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
+
+# Local Storage & Backups
+storage/
+backups/
+*.sql.gz
