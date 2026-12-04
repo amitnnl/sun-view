@@ -1,12 +1,8 @@
 ---
 deployment:
   tasks:
-    - export APPPATH="$HOME/sun-view-erp"
-    - export WPPLUGINS="$HOME/public_html/wp-content/plugins"
-    - /bin/mkdir -p "$APPPATH"
-    - /bin/cp -R backend "$APPPATH/"
-    - /bin/cp -R frontend "$APPPATH/"
-    - /bin/cp -R wordpress "$APPPATH/"
-    - /bin/cp -R infra "$APPPATH/"
-    - /bin/cp -f README.md docker-compose.yml .env.example "$APPPATH/"
-    - '[ -d "$WPPLUGINS" ] && /bin/mkdir -p "$WPPLUGINS/hotel-sunplaza-erp-bridge" && /bin/cp -R wordpress/hotel-sunplaza-erp-bridge/* "$WPPLUGINS/hotel-sunplaza-erp-bridge/" || true'
+    - export DEPLOYPATH=$HOME/sun-view-erp/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R backend frontend wordpress infra $DEPLOYPATH
+    - /bin/cp -f README.md docker-compose.yml .env.example $DEPLOYPATH
+    - /bin/bash ./infra/scripts/cpanel_deploy.sh
