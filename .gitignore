@@ -22,7 +22,9 @@ frontend/test-results/
 frontend/tsconfig.tsbuildinfo
 frontend/next-env.d.ts
 
-# Local Storage & Backups
+# Local Storage, Backups & Deploy Archives
 storage/
 backups/
+dist/
+*.zip
 *.sql.gz
