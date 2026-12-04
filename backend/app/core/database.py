@@ -28,9 +28,7 @@ def init_engine(database_url: Optional[str] = None, *, use_null_pool: bool = Fal
         "echo": settings.DB_ECHO,
         "pool_pre_ping": True,
     }
-    if url.startswith("sqlite"):
-        kwargs["poolclass"] = NullPool
-    elif use_null_pool:
+    if url.startswith("sqlite") or use_null_pool or settings.DB_USE_NULL_POOL:
         kwargs["poolclass"] = NullPool
     else:
         kwargs["pool_size"] = settings.DB_POOL_SIZE

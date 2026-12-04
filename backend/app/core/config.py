@@ -28,6 +28,8 @@ class Settings(BaseSettings):
             "http://localhost:3000",
             "https://hotelsunplaza.in",
             "https://www.hotelsunplaza.in",
+            "https://erp.hotelsunplaza.in",
+            "https://sun-view.netlify.app",
         ]
     )
 
@@ -36,6 +38,7 @@ class Settings(BaseSettings):
     DATABASE_URL_SYNC: str = ""
     DB_POOL_SIZE: int = 20
     DB_MAX_OVERFLOW: int = 10
+    DB_USE_NULL_POOL: bool = False
     DB_ECHO: bool = False
 
     # Redis
